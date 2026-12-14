@@ -1,0 +1,7 @@
+{
+  "block.kontur.station": "IP-41 Field Monitor",
+  "block.kontur.focus": "O-41 Focus",
+  "block.kontur.echo": "Echo Object",
+  "entity.kontur.researcher": "Researcher",
+  "entity.kontur.infected": "Infected Researcher"
+}

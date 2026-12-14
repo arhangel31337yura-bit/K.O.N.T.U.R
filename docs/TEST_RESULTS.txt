@@ -1,0 +1,9 @@
+[10:59:22] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file main with {kontur} mods - versions {0.1.0}
+[10:59:22] [main/DEBUG] [ne.mi.fm.lo.mo.ModFileInfo/LOADING]: Found valid mod file main with {kontur} mods - versions {0.1.0}
+[11:00:32] [Server thread/INFO] [minecraft/GameTestServer]: 1 tests are now running!
+[11:00:44] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1 GAME TESTS COMPLETE ======================
+[11:00:44] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+BUILD SUCCESSFUL in 2m 5s
+Survey OK
+BUILD SUCCESSFUL in 5m 42s
+Packed assets OK

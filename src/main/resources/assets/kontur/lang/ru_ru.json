@@ -1,0 +1,7 @@
+{
+  "block.kontur.station": "Индикатор поля ИП-41",
+  "block.kontur.focus": "Очаг О-41",
+  "block.kontur.echo": "Объект «Эхо»",
+  "entity.kontur.researcher": "Исследователь",
+  "entity.kontur.infected": "Заражённый исследователь"
+}
