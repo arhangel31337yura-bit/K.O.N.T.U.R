@@ -6,6 +6,7 @@ art_source/check.py
 art_source/export.py
 build.gradle
 dist/kontur-0.1.0.jar
+dist/kontur-0.1.1.jar
 docs/ARCHITECTURE.md
 docs/ART_BIBLE.md
 docs/CANON_REGISTRY.md
@@ -42,6 +43,8 @@ src/main/resources/assets/kontur/models/block/focus.json
 src/main/resources/assets/kontur/models/block/station.json
 src/main/resources/assets/kontur/models/item/echo.json
 src/main/resources/assets/kontur/models/item/focus.json
+src/main/resources/assets/kontur/models/item/infected_spawn_egg.json
+src/main/resources/assets/kontur/models/item/researcher_spawn_egg.json
 src/main/resources/assets/kontur/models/item/station.json
 src/main/resources/assets/kontur/textures/block/echo.png
 src/main/resources/assets/kontur/textures/block/focus.png

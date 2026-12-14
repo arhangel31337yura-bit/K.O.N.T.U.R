@@ -1,6 +1,9 @@
 package kontur;
 
 import kontur.equipment.Station;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import kontur.persistence.Archive;
 import kontur.simulation.Survey;
 import net.minecraft.core.*;
@@ -12,6 +15,22 @@ import net.minecraftforge.gametest.*;
 @GameTestHolder("kontur")
 @PrefixGameTestTemplate(false)
 public class LabTest {
+    @GameTest(template="lab")
+    public static void inventory(GameTestHelper h) {
+        var level = h.getLevel();
+        CreativeModeTabs.tryRebuildTabContents(level.enabledFeatures(),false,level.registryAccess());
+        var tab = Kontur.LAB.get();
+        h.assertTrue(tab.getDisplayItems().size()==5,"Expected five items");
+        for (ItemLike item : new ItemLike[]{Kontur.STATION.get(),Kontur.FOCUS.get(),Kontur.ECHO.get(),
+                Kontur.HUMAN_EGG.get(),Kontur.INFECTED_EGG.get()}) {
+            var stack = new ItemStack(item);
+            h.assertTrue(!stack.isEmpty() && tab.getDisplayItems().stream().anyMatch(s -> s.is(item.asItem())),
+                "Missing tab item " + item);
+            h.assertTrue(CreativeModeTabs.searchTab().contains(stack),"Missing search item " + item);
+        }
+        h.succeed();
+    }
+
     @GameTest(template="lab", timeoutTicks=250)
     public static void survey(GameTestHelper h) {
         BlockPos at = new BlockPos(2,1,2);

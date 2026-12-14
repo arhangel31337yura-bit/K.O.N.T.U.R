@@ -114,3 +114,14 @@ for name in ['station','focus','echo']:
  write('models/item/'+name,{'parent':model})
 for locale,names in [('ru_ru',['Индикатор поля ИП-41','Очаг О-41','Объект «Эхо»','Исследователь','Заражённый исследователь']),('en_us',['IP-41 Field Monitor','O-41 Focus','Echo Object','Researcher','Infected Researcher'])]:
  write('lang/'+locale,dict(zip(['block.kontur.'+n for n in ('station','focus','echo')]+['entity.kontur.researcher','entity.kontur.infected'],names)))
+
+for person in ('researcher','infected'):
+ write('models/item/'+person+'_spawn_egg',{'parent':'minecraft:item/template_spawn_egg'})
+for locale,title,human,infected in [
+ ('ru_ru','К.О.Н.Т.У.Р.','Яйцо призыва исследователя','Яйцо призыва заражённого исследователя'),
+ ('en_us','K.O.N.T.U.R.','Researcher Spawn Egg','Infected Researcher Spawn Egg')]:
+ key='lang/'+locale
+ labels=json.loads((root/(key+'.json')).read_text(encoding='utf8'))
+ labels.update({'itemGroup.kontur.lab':title,'item.kontur.researcher_spawn_egg':human,
+                'item.kontur.infected_spawn_egg':infected})
+ write(key,labels)

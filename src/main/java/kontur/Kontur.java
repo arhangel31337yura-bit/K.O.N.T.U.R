@@ -4,6 +4,8 @@ import kontur.equipment.Station;
 import kontur.npc.Researcher;
 import kontur.persistence.Archive;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.registries.Registries;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.*;
@@ -28,6 +30,23 @@ public final class Kontur {
     public static final RegistryObject<EntityType<Researcher>> HUMAN = person("researcher");
     public static final RegistryObject<EntityType<Researcher>> INFECTED = person("infected");
 
+    public static final RegistryObject<Item> HUMAN_EGG = ITEMS.register("researcher_spawn_egg",
+        () -> new ForgeSpawnEggItem(HUMAN,0xdad7c4,0x354941,new Item.Properties()));
+    public static final RegistryObject<Item> INFECTED_EGG = ITEMS.register("infected_spawn_egg",
+        () -> new ForgeSpawnEggItem(INFECTED,0x61372a,0xdb8643,new Item.Properties()));
+    private static final DeferredRegister<CreativeModeTab> TABS =
+        DeferredRegister.create(Registries.CREATIVE_MODE_TAB,"kontur");
+    public static final RegistryObject<CreativeModeTab> LAB = TABS.register("lab", () ->
+        CreativeModeTab.builder().title(Component.translatable("itemGroup.kontur.lab"))
+            .icon(() -> new ItemStack(STATION.get()))
+            .displayItems((params, out) -> {
+                out.accept(STATION.get());
+                out.accept(FOCUS.get());
+                out.accept(ECHO.get());
+                out.accept(HUMAN_EGG.get());
+                out.accept(INFECTED_EGG.get());
+            }).build());
+
     private static RegistryObject<EntityType<Researcher>> person(String name) {
         return TYPES.register(name, () -> EntityType.Builder.<Researcher>of(Researcher::new,MobCategory.MISC)
             .sized(.6f,1.85f).build("kontur:"+name));
@@ -38,6 +57,7 @@ public final class Kontur {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         TYPES.register(bus);
+        TABS.register(bus);
         bus.addListener(this::attributes);
         MinecraftForge.EVENT_BUS.addListener(this::commands);
     }

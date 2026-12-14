@@ -7,3 +7,10 @@ BUILD SUCCESSFUL in 2m 5s
 Survey OK
 BUILD SUCCESSFUL in 5m 42s
 Packed assets OK
+0.1.1
+Survey OK
+[11:13:05] [Server thread/INFO] [minecraft/GameTestServer]: 2 tests are now running!
+[11:13:15] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
+BUILD SUCCESSFUL in 2m 29s
+Packed assets OK
+Creative tab translations and spawn egg models OK

@@ -3,5 +3,8 @@
   "block.kontur.focus": "O-41 Focus",
   "block.kontur.echo": "Echo Object",
   "entity.kontur.researcher": "Researcher",
-  "entity.kontur.infected": "Infected Researcher"
+  "entity.kontur.infected": "Infected Researcher",
+  "itemGroup.kontur.lab": "K.O.N.T.U.R.",
+  "item.kontur.researcher_spawn_egg": "Researcher Spawn Egg",
+  "item.kontur.infected_spawn_egg": "Infected Researcher Spawn Egg"
 }

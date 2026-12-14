@@ -19,3 +19,11 @@ for n in ('block/station','block/echo','block/focus','entity/researcher','entity
  im.verify()
 assert len(read('models/block/station')['elements'])==21
 print('Packed assets OK')
+for locale in ('ru_ru','en_us'):
+ labels=read('lang/'+locale)
+ assert labels['itemGroup.kontur.lab']
+ for person in ('infected','researcher'):
+  name=person+'_spawn_egg'
+  assert labels['item.kontur.'+name]
+  assert read('models/item/'+name)['parent']=='minecraft:item/template_spawn_egg'
+print('Creative tab translations and spawn egg models OK')
